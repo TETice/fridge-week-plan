@@ -1,0 +1,259 @@
+/* 冰箱一周计划 · 原创 CSS 绘制厨房/冰箱/软木板，无外部图片 */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+body { background: #2e2620; color: #3a2f26; overflow: hidden; }
+button, select, input { font: inherit; }
+.hidden { display: none !important; }
+
+#app { position: fixed; inset: 0; }
+#scene { position: absolute; inset: 0; overflow: hidden; }
+.kitchen {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 70% at 78% 0%, #ffe9c4 0%, transparent 55%),
+    linear-gradient(#f3e3cb 0 62%, #d9b98f 62% 63%, #b98d5f 63% 100%);
+  transition: transform .65s cubic-bezier(.3,.8,.25,1);
+}
+.kitchen::before { /* 墙砖 */
+  content: ""; position: absolute; inset: 0 0 37% 0; opacity: .35;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, #c9a87c 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 92px, #c9a87c 92px 94px);
+}
+.window {
+  position: absolute; top: 7%; right: 6%; width: 17%; height: 30%;
+  background: linear-gradient(#bfe3f2, #eaf7ff 70%, #cfe8c9);
+  border: 8px solid #8a6a4a; border-radius: 6px; box-shadow: inset 0 0 0 3px #fff8, 0 10px 24px #0003;
+}
+.window i { position: absolute; background: #8a6a4a; }
+.window i:first-child { left: 50%; top: 0; width: 6px; height: 100%; margin-left: -3px; }
+.window i:nth-child(2) { top: 50%; left: 0; height: 6px; width: 100%; margin-top: -3px; }
+.window .sun { position: absolute; top: 12%; left: 14%; width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle, #fff6c9, #ffd75e); box-shadow: 0 0 26px #ffd75e; }
+.shelf { position: absolute; top: 12%; left: 4%; width: 15%; height: 8px; background: #8a6a4a; border-radius: 3px;
+  box-shadow: 0 6px 10px #0003; }
+.shelf b { position: absolute; bottom: 8px; width: 22%; border-radius: 4px 4px 2px 2px; }
+.shelf b:nth-child(1) { left: 6%; height: 44px; background: linear-gradient(#d96f4e, #b44f31); }
+.shelf b:nth-child(2) { left: 38%; height: 34px; background: linear-gradient(#7fb5b5, #558b8b); }
+.shelf b:nth-child(3) { left: 68%; height: 52px; background: linear-gradient(#e9c46a, #c79a3d); }
+.counter { position: absolute; left: 0; right: 0; top: 62%; height: 4.5%;
+  background: linear-gradient(#a97c50, #8a6238); box-shadow: 0 8px 14px #0004; }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 33.5%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 118px, #00000022 118px 120px),
+    linear-gradient(#c49a68, #9a7447); }
+
+/* ---------- 冰箱：锁死宽高比，任何视图只等比缩放 ---------- */
+#fridge {
+  position: absolute; left: 21%; bottom: 4.5%;
+  height: min(86vh, 860px); aspect-ratio: 300 / 560; max-width: 44vw;
+  cursor: zoom-in; z-index: 3;
+  transition: all .65s cubic-bezier(.3,.8,.25,1);
+  filter: drop-shadow(14px 18px 18px #00000055);
+}
+.fridge-body {
+  position: relative; width: 100%; height: 100%; border-radius: 18px 18px 12px 12px;
+  background:
+    linear-gradient(102deg, #ffffff66 0%, transparent 26%, #00000014 58%, #ffffff40 82%, #00000022 100%),
+    repeating-linear-gradient(90deg, #ffffff10 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, #cfd8dc, #aebcc2 45%, #93a5ad 80%, #7e939c);
+  box-shadow: inset 0 2px 3px #ffffffcc, inset -10px 0 18px #00000026, inset 8px 0 14px #ffffff55,
+    inset 0 -14px 18px #00000030;
+  overflow: hidden;
+}
+.fridge-top { position: absolute; top: 0; left: 0; right: 0; height: 11.5%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.brand-plate { font-size: clamp(9px, 1.4vh, 13px); letter-spacing: .35em; color: #5d7078; font-weight: 700;
+  text-shadow: 0 1px 0 #ffffff99; }
+.week-label { font-size: clamp(10px, 1.6vh, 15px); color: #43565e; font-weight: 600; }
+.door-seam { position: absolute; left: 0; right: 0; top: 11.5%; height: 5px;
+  background: linear-gradient(#00000038, #ffffff55 55%, #00000022); }
+.handle { position: absolute; right: 4.5%; width: 3.2%; border-radius: 99px;
+  background: linear-gradient(90deg, #6d828b, #e8f0f2 45%, #7d939c);
+  box-shadow: 2px 3px 5px #0005, inset 0 0 2px #fff; }
+.handle-top { top: 3%; height: 6.5%; }
+.handle-bottom { top: 14%; height: 26%; }
+.hinge { position: absolute; left: 1.5%; width: 5%; height: 2.2%; border-radius: 3px;
+  background: linear-gradient(#8fa3ab, #647982); box-shadow: inset 0 1px 0 #fff9, 0 1px 2px #0006; }
+.hinge-a { top: 10.2%; } .hinge-b { bottom: 3%; }
+.emboss { position: absolute; left: 0; right: 0; top: 11.5%; width: 100%; height: 85%; pointer-events: none; }
+.emboss path { fill: none; stroke: #0000002b; stroke-width: 2.4; filter: drop-shadow(0 1.6px 0 #ffffff70); }
+.fridge-foot { position: absolute; bottom: 0; left: 6%; right: 6%; display: flex; justify-content: space-between; }
+.fridge-foot i { width: 12%; height: 10px; background: linear-gradient(#54676f, #37474e); border-radius: 0 0 4px 4px; }
+
+#days { position: absolute; left: 3%; right: 9%; top: 12.5%; bottom: 3.5%;
+  display: grid; grid-template-rows: repeat(7, 1fr); }
+.day { position: relative; display: flex; align-items: center; gap: 4px; padding: 2px 4px 2px 34px;
+  border-radius: 8px; min-height: 0; }
+.day .day-name { position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
+  font-size: clamp(10px, 1.7vh, 15px); font-weight: 700; color: #52666e;
+  text-shadow: 0 1px 0 #ffffff88; writing-mode: horizontal-tb; }
+.day .day-date { position: absolute; left: 5px; top: calc(50% + 12px); font-size: 9px; color: #6b7f87; }
+.day.today { background: radial-gradient(90% 120% at 30% 50%, #fff3c455, transparent 70%); }
+.day.today .day-name { color: #b3541e; }
+.day.drop-hover { outline: 2px dashed #e07a3f; outline-offset: -3px; background: #ffffff33; }
+.day .magnets { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; min-height: 30px; flex: 1; }
+.day.slide-in { animation: weekSlide .45s ease both; }
+@keyframes weekSlide { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+
+/* 冰箱贴：有厚度、高光、接触阴影、轻微角度差 */
+.magnet {
+  --tilt: -2deg;
+  position: relative; width: clamp(38px, 6.2vh, 56px); aspect-ratio: 1;
+  border: 0; border-radius: 26% 30% 28% 32% / 30% 26% 34% 28%;
+  background: radial-gradient(90% 90% at 30% 22%, #ffffffd9, #ffffff22 45%, transparent 60%),
+    linear-gradient(150deg, var(--c1), var(--c2));
+  box-shadow: 0 3px 0 #00000030, 2px 5px 7px #00000045, inset 0 2px 3px #ffffffcc, inset 0 -4px 6px #0000002e;
+  transform: rotate(var(--tilt)); cursor: grab; touch-action: none; padding: 12%;
+  display: grid; place-items: center; flex: none;
+}
+.magnet:nth-child(2n) { --tilt: 2.4deg; }
+.magnet:nth-child(3n) { --tilt: -3.4deg; }
+.magnet svg { width: 100%; height: 100%; filter: drop-shadow(0 1px 1px #0005); pointer-events: none; }
+.magnet .mag-label { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%) rotate(calc(var(--tilt) * -1));
+  font-size: 10px; font-weight: 700; color: #37474e; background: #fffdf4e8; padding: 0 5px;
+  border-radius: 99px; box-shadow: 0 1px 3px #0004; white-space: nowrap; pointer-events: none; }
+.magnet .mag-who { position: absolute; top: -6px; right: -7px; font-size: 9px; font-weight: 700;
+  color: #fff; background: var(--who, #8a6a4a); padding: 1px 5px; border-radius: 99px;
+  box-shadow: 0 1px 3px #0006; pointer-events: none; white-space: nowrap; }
+.magnet.selected { outline: 3px solid #e07a3f; outline-offset: 2px; }
+.magnet.dragging-src { opacity: .35; }
+.drag-ghost { position: fixed; z-index: 60; pointer-events: none; transform: translate(-50%, -60%) rotate(-4deg) scale(1.12);
+  filter: drop-shadow(0 14px 14px #0007); }
+
+/* ---------- 软木板 ---------- */
+#board {
+  position: absolute; right: 4.5%; top: 13%; width: min(31vw, 470px); aspect-ratio: 4 / 3.1;
+  cursor: zoom-in; z-index: 2; transition: all .65s cubic-bezier(.3,.8,.25,1);
+  filter: drop-shadow(10px 14px 16px #00000050);
+}
+.board-cord { position: absolute; left: 8%; right: 8%; top: -34px; width: 84%; height: 38px; }
+.board-cord path { fill: none; stroke: #6d5136; stroke-width: 2.5; }
+.board-cord circle { fill: #4c3a28; stroke: #c9a86a; stroke-width: 2; }
+.board-frame { position: relative; width: 100%; height: 100%; border-radius: 8px; padding: 4.5%;
+  background: linear-gradient(145deg, #a97c50, #7d5836 55%, #96693f);
+  box-shadow: inset 0 2px 3px #ffffff66, inset 0 -6px 10px #0006, inset 6px 0 10px #0003; }
+.board-face { position: relative; width: 100%; height: 100%; border-radius: 3px; overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 30%, #00000014 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 64%, #00000018 0 2px, transparent 3px),
+    radial-gradient(circle at 45% 82%, #ffffff22 0 2px, transparent 3px),
+    repeating-conic-gradient(#c99a63 0 12deg, #bd8c55 12deg 24deg);
+  background-size: 90px 90px, 120px 120px, 70px 70px, 46px 46px;
+  box-shadow: inset 0 3px 12px #0007; }
+.brass-plate { position: absolute; left: 50%; bottom: 1.2%; transform: translateX(-50%);
+  font-size: 11px; letter-spacing: .4em; padding: 2px 10px 2px 14px; color: #5c4718; font-weight: 700;
+  background: linear-gradient(#f0d98c, #c9a84c); border-radius: 3px; box-shadow: 0 1px 3px #0007, inset 0 1px 0 #fff; }
+.pin-item { position: absolute; transform: rotate(var(--tilt, -2deg)); filter: drop-shadow(3px 5px 6px #0006); }
+.pin-item::before { content: ""; position: absolute; top: -7px; left: 50%; width: 13px; height: 13px; margin-left: -6px;
+  border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--pin, #d9534f) 55%, #00000055);
+  box-shadow: 0 2px 3px #0008; }
+.polaroid { width: 27%; background: #fffdf6; padding: 2.2% 2.2% 7%; cursor: pointer; border: 0; text-align: center; }
+.polaroid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #ddd; }
+.polaroid figcaption { font-size: clamp(8px, 1.1vw, 12px); color: #5a4a3a; margin-top: 4px; line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sticky { width: 24%; min-height: 22%; padding: 9% 5% 5%; font-size: clamp(9px, 1.15vw, 14px);
+  line-height: 1.5; color: #57431c; background: linear-gradient(165deg, #fff3a6, #f7dc6f);
+  box-shadow: inset 0 -12px 16px #00000014; }
+.sticky small { display: block; margin-top: 6px; color: #8a6d2f; font-size: .78em; }
+.pin-remove { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%;
+  border: 0; background: #b3402e; color: #fff; font-size: 12px; line-height: 1; cursor: pointer; z-index: 3;
+  box-shadow: 0 2px 4px #0007; display: none; }
+[data-view="board"] .pin-remove { display: block; }
+.board-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #6d5136;
+  font-size: 14px; text-shadow: 0 1px 0 #ffffff55; }
+
+/* ---------- 三个视图 ---------- */
+[data-view="far"] #weekStrip { opacity: 1; transform: none; pointer-events: auto; }
+#weekStrip {
+  position: absolute; left: 50%; bottom: 1.6%; transform: translate(-50%, 16px); z-index: 5;
+  width: min(94vw, 980px); display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+  opacity: 0; pointer-events: none; transition: all .5s ease;
+}
+.strip-day { background: #fffaf0e8; border: 1px solid #d8bd93; border-radius: 10px; padding: 6px 8px;
+  min-height: 58px; box-shadow: 0 4px 12px #0003; }
+.strip-day.today { border-color: #e07a3f; box-shadow: 0 0 0 2px #e07a3f55, 0 4px 12px #0003; }
+.strip-day h4 { margin: 0 0 3px; font-size: 12px; color: #7a5c3e; }
+.strip-day p { margin: 0; font-size: 12px; line-height: 1.55; }
+.strip-day .none { color: #b39b7d; }
+
+[data-view="fridge"] #fridge { left: 50%; transform: translateX(-50%); height: min(80vh, 820px);
+  max-width: 92vw; bottom: 15%; cursor: default; }
+[data-view="fridge"] #board { right: 1.5%; top: 9%; width: min(17vw, 240px); opacity: .92; }
+[data-view="board"] #board { right: 50%; transform: translateX(50%); top: 11%;
+  width: min(74vw, 880px); cursor: default; }
+[data-view="board"] #fridge { left: -7%; height: min(72vh, 680px); filter: blur(2.5px) drop-shadow(10px 14px 16px #0006);
+  opacity: .85; }
+
+/* ---------- 工具条与底栏 ---------- */
+#toolbar { position: absolute; top: 10px; left: 12px; right: 12px; z-index: 20;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.week-nav { display: flex; gap: 4px; }
+.tool { border: 1px solid #c9a87c; background: #fffaf0f2; color: #5a4632; border-radius: 99px;
+  padding: 6px 14px; cursor: pointer; box-shadow: 0 2px 6px #0003; font-size: 14px; }
+.tool:hover { background: #fff; }
+.tool.danger { color: #a33b2a; border-color: #d9a08f; }
+.tool:disabled { opacity: .45; cursor: not-allowed; }
+.user-switch { margin-left: auto; background: #fffaf0f2; border: 1px solid #c9a87c; border-radius: 99px;
+  padding: 4px 6px 4px 12px; font-size: 14px; color: #5a4632; box-shadow: 0 2px 6px #0003; }
+.user-switch select { border: 0; background: transparent; font-weight: 700; color: #5a4632; }
+.badge { font-size: 12px; padding: 4px 10px; border-radius: 99px; background: #7fb069; color: #fff; font-weight: 700; }
+.badge.readonly { background: #9a8b7a; }
+
+.bottom-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px; z-index: 20;
+  width: min(96vw, 1060px); background: #fffaf0f5; border: 1px solid #d8bd93; border-radius: 16px;
+  padding: 10px 14px; box-shadow: 0 10px 28px #0005; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#tray { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; min-width: 280px; padding: 8px 4px 12px;
+  border-radius: 12px; }
+#tray.drop-hover { outline: 2px dashed #b3402e; background: #f7e3d8; }
+#tray .magnet { width: clamp(44px, 7vh, 60px); }
+.bar-actions { display: flex; gap: 8px; }
+.hint { width: 100%; margin: 0; font-size: 12px; color: #97826a; }
+.bottom-bar input[type="text"] { border: 1px solid #d8bd93; border-radius: 99px; padding: 7px 14px; background: #fff; }
+#noteInput { flex: 1; min-width: 180px; }
+.file-tool { display: inline-block; }
+
+/* 长按菜单 / 灯箱 / 庆祝 / 提示 */
+#menu { position: fixed; z-index: 70; background: #fffdf6; border: 1px solid #d8bd93; border-radius: 14px;
+  box-shadow: 0 14px 34px #0006; padding: 8px; min-width: 168px; }
+#menu h5 { margin: 2px 8px 6px; font-size: 12px; color: #97826a; }
+#menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+#menu button:hover { background: #f5e8d2; }
+#menu button.danger { color: #a33b2a; }
+#lightbox { position: fixed; inset: 0; z-index: 80; background: #1d150fee; display: flex;
+  align-items: center; justify-content: center; gap: 10px; }
+#lightbox figure { background: #fffdf6; padding: 14px 14px 8px; margin: 0; max-width: min(86vw, 760px);
+  box-shadow: 0 24px 60px #000a; transform: rotate(-1deg); }
+#lightbox img { width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+#lightbox figcaption { text-align: center; padding: 8px 4px 4px; color: #5a4a3a; }
+#lightbox > button { width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 24px;
+  background: #fffaf0; cursor: pointer; flex: none; }
+#lbClose { position: absolute; top: 16px; right: 16px; }
+#celebrate { position: fixed; inset: 0; z-index: 75; pointer-events: none; overflow: hidden; }
+#celebrate i { position: absolute; top: -4%; width: 10px; height: 16px; border-radius: 2px;
+  animation: confetti 2.6s ease-in forwards; }
+@keyframes confetti { to { transform: translateY(112vh) rotate(720deg); opacity: .2; } }
+#toast { position: fixed; left: 50%; bottom: 118px; transform: translateX(-50%); z-index: 90;
+  background: #3a2f26e8; color: #fff7e8; padding: 9px 18px; border-radius: 99px; font-size: 14px;
+  box-shadow: 0 8px 22px #0007; max-width: 92vw; text-align: center; }
+
+/* ---------- 手机：冰箱与板子上下排，清单条可横滑，不重叠 ---------- */
+@media (max-width: 720px) {
+  .window { display: none; }
+  .shelf { width: 24%; }
+  #fridge { left: 4%; height: min(58vh, 560px); max-width: 52vw; bottom: 19%; }
+  #board { right: 3%; top: 9%; width: 42vw; }
+  #weekStrip { grid-template-columns: repeat(7, minmax(104px, 1fr)); overflow-x: auto; bottom: 1.2%;
+    padding-bottom: 4px; }
+  [data-view="fridge"] #fridge { height: min(62vh, 600px); bottom: 24%; max-width: 94vw; }
+  [data-view="fridge"] #board { width: 26vw; top: 8%; }
+  [data-view="board"] #board { width: 94vw; top: 12%; }
+  [data-view="board"] #fridge { left: -16%; height: 52vh; }
+  .day { padding-left: 28px; }
+  .magnet { width: clamp(32px, 5.4vh, 46px); }
+  #tray { gap: 8px; min-width: 0; }
+  #toolbar { font-size: 13px; }
+  .user-switch { margin-left: 0; }
+}

@@ -1,0 +1,5 @@
+[
+  { "id": "amin", "name": "阿明", "role": "owner" },
+  { "id": "xiaolin", "name": "小林", "role": "collaborator" },
+  { "id": "xiaozhou", "name": "小周", "role": "collaborator" }
+]

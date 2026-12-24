@@ -1,0 +1,10 @@
+services:
+  fridge-week-plan:
+    build: .
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      SEED: "1"
+      # FRIDGE_USERS: '[{"id":"me","name":"我","role":"owner"}]'
+    volumes:
+      - ./data:/app/data

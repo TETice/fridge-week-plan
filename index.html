@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>冰箱一周计划</title>
+<link rel="stylesheet" href="/client/styles.css">
+</head>
+<body>
+<div id="app" data-view="far">
+  <!-- 厨房场景 -->
+  <main id="scene" aria-label="厨房">
+    <div class="kitchen">
+      <div class="window" aria-hidden="true"><i></i><i></i><span class="sun"></span></div>
+      <div class="shelf" aria-hidden="true"><b></b><b></b><b></b></div>
+      <div class="counter" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+
+      <!-- 冰箱 -->
+      <section id="fridge" aria-label="冰箱一周计划，点冰箱推近">
+        <div class="fridge-body">
+          <div class="fridge-top">
+            <span class="brand-plate">FRIDGE · WEEK</span>
+            <span class="week-label" id="weekLabel"></span>
+          </div>
+          <div class="door-seam" aria-hidden="true"></div>
+          <div class="handle handle-top" aria-hidden="true"></div>
+          <div class="handle handle-bottom" aria-hidden="true"></div>
+          <div class="hinge hinge-a" aria-hidden="true"></div>
+          <div class="hinge hinge-b" aria-hidden="true"></div>
+          <svg class="emboss" viewBox="0 0 300 560" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 82 Q150 76 292 84"/><path d="M8 162 Q150 168 292 158"/>
+            <path d="M8 242 Q150 236 292 244"/><path d="M8 322 Q150 328 292 318"/>
+            <path d="M8 402 Q150 396 292 404"/><path d="M8 482 Q150 488 292 478"/>
+          </svg>
+          <div id="days"></div>
+          <div class="fridge-foot" aria-hidden="true"><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- 软木板 -->
+      <section id="board" aria-label="软木板，点板子推近">
+        <svg class="board-cord" viewBox="0 0 200 44" aria-hidden="true">
+          <path d="M100 4 L14 42 M100 4 L186 42"/><circle cx="100" cy="5" r="4"/>
+        </svg>
+        <div class="board-frame">
+          <div class="board-face" id="boardFace"></div>
+          <span class="brass-plate">留言板</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 远景本周清单条 -->
+    <aside id="weekStrip" aria-label="本周安排一览"></aside>
+  </main>
+
+  <!-- 顶部工具条 -->
+  <header id="toolbar">
+    <button id="backBtn" class="tool hidden">← 回厨房</button>
+    <div class="week-nav" id="weekNav">
+      <button id="prevWeek" class="tool" aria-label="上一周">‹</button>
+      <button id="thisWeek" class="tool">本周</button>
+      <button id="nextWeek" class="tool" aria-label="下一周">›</button>
+    </div>
+    <label class="user-switch">我是
+      <select id="userSelect" aria-label="切换当前用户"></select>
+    </label>
+    <span id="roleBadge" class="badge"></span>
+  </header>
+
+  <!-- 冰箱近景：收纳盘 + 操作 -->
+  <footer id="fridgeBar" class="bottom-bar hidden">
+    <div id="tray" aria-label="冰箱贴收纳盘，拖回这里收走"></div>
+    <div class="bar-actions">
+      <button id="exportBtn" class="tool">导出本周图片</button>
+      <button id="clearBtn" class="tool danger">清空整周</button>
+    </div>
+    <p class="hint">拖冰箱贴到某一天，或先点贴再点日期；长按已排的贴可以挪天/收回。</p>
+  </footer>
+
+  <!-- 软木板近景操作 -->
+  <footer id="boardBar" class="bottom-bar hidden">
+    <label class="tool file-tool">上传照片
+      <input id="photoInput" type="file" accept="image/*" hidden>
+    </label>
+    <input id="captionInput" type="text" maxlength="60" placeholder="照片说明（可空）">
+    <input id="noteInput" type="text" maxlength="140" placeholder="写张便签贴上去…">
+    <button id="noteBtn" class="tool">贴便签</button>
+  </footer>
+
+  <div id="menu" class="hidden" role="menu"></div>
+  <div id="lightbox" class="hidden" role="dialog" aria-label="照片放大">
+    <button id="lbPrev" aria-label="上一张">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button id="lbNext" aria-label="下一张">›</button>
+    <button id="lbClose" aria-label="关闭">✕</button>
+  </div>
+  <div id="celebrate" class="hidden" aria-hidden="true"></div>
+  <div id="toast" class="hidden" role="status"></div>
+</div>
+<script type="module" src="/client/app.js"></script>
+</body>
+</html>
