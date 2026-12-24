@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1800">
+  <defs>
+    <linearGradient id="enamel"><stop stop-color="#333736"/><stop offset=".013" stop-color="#545856"/><stop offset=".035" stop-color="#474b49"/><stop offset=".24" stop-color="#505452"/><stop offset=".58" stop-color="#434745"/><stop offset=".966" stop-color="#383b3a"/><stop offset=".989" stop-color="#494d4a"/><stop offset="1" stop-color="#2b2e2d"/></linearGradient>
+    <linearGradient id="light" x2=".23" y2="1"><stop stop-color="#dddccf" stop-opacity=".18"/><stop offset=".38" stop-color="#d1d4c9" stop-opacity=".025"/><stop offset=".9" stop-color="#141716" stop-opacity=".03"/><stop offset="1" stop-color="#141716" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="grip"><stop stop-color="#181a19"/><stop offset=".19" stop-color="#383c39"/><stop offset=".39" stop-color="#656961"/><stop offset=".55" stop-color="#50534e"/><stop offset=".87" stop-color="#292c29"/><stop offset="1" stop-color="#121412"/></linearGradient>
+    <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter>
+    <g id="door"><rect x="4" y="1" width="752" height="469" rx="13" fill="url(#enamel)"/><rect x="4" y="1" width="752" height="469" rx="13" fill="url(#light)"/><path d="M8 450V19Q8 6 21 6h715q15 0 16 15" stroke="#a0a499" stroke-opacity=".48" stroke-width="2" fill="none"/></g>
+  </defs>
+  <rect x="25" y="1751" width="70" height="48" rx="4" fill="#272925"/><rect x="661" y="1751" width="70" height="48" rx="4" fill="#272925"/>
+  <rect x="1" y="0" width="758" height="1774" rx="12" fill="#252825"/>
+  <use href="#door" y="5"/>
+  <rect x="4" y="489" width="752" height="1263" rx="13" fill="url(#enamel)"/><rect x="4" y="489" width="752" height="1263" rx="13" fill="url(#light)"/>
+  <path d="M8 1734V506q0-12 13-12h713q16 0 17 12" fill="none" stroke="#a0a499" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="8" y="8" width="744" height="1738" rx="12" filter="url(#noise)" opacity=".031"/>
+  <path d="M13 474h734m-734 12h734" stroke="#181b18" stroke-width="3"/>
+  <path d="M26 1756h710m-697 9h684" stroke="#1d201d" stroke-width="4"/>
+  <g fill="#151815" opacity=".65" filter="url(#shadow)"><rect x="35" y="98" width="28" height="320" rx="10"/><rect x="35" y="524" width="28" height="497" rx="11"/></g>
+  <g fill="#30332f" stroke="#4a4e47"><rect x="28" y="92" width="36" height="38" rx="4"/><rect x="28" y="393" width="36" height="32" rx="4"/><rect x="28" y="522" width="36" height="37" rx="4"/><rect x="28" y="1000" width="36" height="37" rx="4"/></g>
+  <rect x="23" y="99" width="29" height="316" rx="12" fill="url(#grip)" stroke="#252825"/><rect x="23" y="530" width="29" height="498" rx="12" fill="url(#grip)" stroke="#252825"/>
+  <path d="M32 112v290m0 141v471" stroke="#797c72" stroke-opacity=".48" stroke-width="1.6"/>
+  <g fill="url(#grip)"><rect x="708" y="0" width="36" height="8" rx="2"/><rect x="715" y="473" width="27" height="16" rx="2"/></g>
+  <g fill="#7d8077" stroke="#444841"><circle cx="733" cy="5" r="2.5"/><circle cx="733" cy="480" r="2.5"/></g>
+  <rect x="619" y="60" width="81" height="10" rx="3" fill="#393d39"/><path d="M623 63h72" stroke="#afb1a7" stroke-width="2"/>
+</svg>

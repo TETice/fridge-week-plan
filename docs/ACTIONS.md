@@ -8,19 +8,21 @@
 
 | action | 权限 | 入参 | 出参 |
 | --- | --- | --- | --- |
-| `getweek` | 读 | `{weekStart}` 周一日期 | `{weekStart, plans[]}` |
+| `getweek` | 读 | `{weekStart}` 或 `{monday}`，周一日期 | `{weekStart, me, isOwner, canWrite, plans[]}`，每枚贴带 `canEdit` |
 | `addplan` | 写 | `{weekStart, day, activityId}` | `{plan}` |
-| `moveplan` | 写 | `{id, day, weekStart?}` | `{plan}` |
+| `moveplan` | 写 | `{id, day, weekStart?}`，可选日期需与原周一致 | `{plan}` |
 | `deleteplan` | 写 | `{id}` | `{deleted}` |
 | `clearweek` | 写 | `{weekStart}` | `{weekStart, removed}` |
-| `listphotos` | 读 | `{}` | `{photos[]}` 按时间升序 |
-| `addphoto` | 写 | `{dataUrl, caption?}` jpeg/png/webp，<=2.5MB | `{photo}` |
+| `listphotos` | 读 | `{}` | `{photos[]}` 最新上传在前 |
+| `addphoto` | 写 | `{dataUrl, caption?}`，`image` 可作为 `dataUrl` 的别名，jpeg/png/webp，<=2.5MB | `{photo, id}` |
 | `deletephoto` | 写 | `{id}` | `{deleted}`（同时删上传文件） |
-| `listmessages` | 读 | `{}` | `{messages[]}` 按时间升序 |
+| `listmessages` | 读 | `{}` | `{messages[]}` 最近 200 条，按时间升序 |
 | `addmessage` | 写 | `{text}` <=140 字 | `{message}` |
 | `deletemessage` | 写 | `{id}` | `{deleted}` |
 
-另有 `GET /api/users` 返回 `{users, me}`，供前端用户切换。
+新增计划和便签也同时返回其 `id`。另有 `GET /api/users` 返回 `{users, me}`，供独立部署版前端切换身份。
+`PUT /api/users` 仅主人可调用，传 `{name, color?}` 添加协作者，或传 `{removeId}` 移除，响应包含更新后的名单。
+Muse 空间移植时，11 个内容 action 沿用此行为，由平台验证调用者身份并管理邀请名单。
 
 示例：
 
